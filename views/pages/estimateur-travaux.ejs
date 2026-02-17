@@ -1,0 +1,124 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero page-hero--travaux">
+  <div class="container">
+    <h1>Estimateur de travaux de rénovation</h1>
+    <p>Grille de prix BTP actualisée — Du rafraîchissement à la réhabilitation complète</p>
+  </div>
+</section>
+
+<section class="estimateur" aria-label="Estimateur de travaux">
+  <div class="container">
+    
+    <!-- Estimation rapide -->
+    <div class="quick-estimate">
+      <h2>Estimation rapide</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="est-surface">Surface à rénover (m²)</label>
+          <input type="number" id="est-surface" min="1" step="1" placeholder="70" value="70">
+        </div>
+        <div class="form-group">
+          <label for="est-type">Type de rénovation</label>
+          <select id="est-type">
+            <option value="rafraichissement">Rafraîchissement (200-500 €/m²)</option>
+            <option value="renovation_legere" selected>Rénovation légère (500-900 €/m²)</option>
+            <option value="renovation_lourde">Rénovation lourde (900-1 500 €/m²)</option>
+            <option value="rehabilitation">Réhabilitation (1 500-2 500 €/m²)</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="estimate-result" id="quick-result">
+        <div class="range-item">
+          <span>Minimum</span>
+          <strong id="qe-min">35 000 €</strong>
+        </div>
+        <div class="range-item range-item--highlight">
+          <span>Estimation moyenne</span>
+          <strong id="qe-moyen">49 000 €</strong>
+        </div>
+        <div class="range-item">
+          <span>Maximum</span>
+          <strong id="qe-max">63 000 €</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grille détaillée -->
+    <h2>Grille de prix détaillée par poste</h2>
+    
+    <% if (typeof categories === 'object' && Object.keys(categories).length > 0) { %>
+      <% for (const [categorie, items] of Object.entries(categories)) { %>
+      <div class="travaux-category">
+        <h3><%= categorie %></h3>
+        <div class="table-responsive">
+          <table class="travaux-table">
+            <thead>
+              <tr>
+                <th>Poste</th>
+                <th>Description</th>
+                <th>Prix min</th>
+                <th>Prix moyen</th>
+                <th>Prix max</th>
+                <th>Unité</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% items.forEach(item => { %>
+              <tr>
+                <td><strong><%= item.sous_categorie %></strong></td>
+                <td><%= item.description || '' %></td>
+                <td><%= item.prix_min_m2 ? item.prix_min_m2.toLocaleString('fr-FR') + ' €' : '—' %></td>
+                <td class="prix-moyen"><%= item.prix_moyen_m2 ? item.prix_moyen_m2.toLocaleString('fr-FR') + ' €' : '—' %></td>
+                <td><%= item.prix_max_m2 ? item.prix_max_m2.toLocaleString('fr-FR') + ' €' : '—' %></td>
+                <td><%= item.unite %></td>
+              </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <% } %>
+    <% } else { %>
+    <!-- Fallback si BDD non initialisée -->
+    <div class="info-box">
+      <p>La grille de prix détaillée sera disponible après initialisation de la base de données.</p>
+      <p>En attendant, utilisez l'estimation rapide ci-dessus.</p>
+    </div>
+    <% } %>
+
+    <!-- CTA vers simulateur -->
+    <div class="cta-box">
+      <h2>Intégrez vos travaux dans une simulation complète</h2>
+      <p>Calculez le coût total de votre projet, avec frais de notaire, financement et rentabilité.</p>
+      <a href="/simulateur" class="btn btn-primary btn-lg">Lancer une simulation</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEO Content -->
+<section class="seo-content">
+  <div class="container">
+    <h2>Comprendre les coûts de rénovation immobilière</h2>
+    <p>
+      Le coût des travaux représente souvent le poste le plus sous-estimé lors d'un achat immobilier. 
+      Notre grille de prix, établie par des professionnels du BTP, vous donne les tarifs moyens 
+      constatés en France pour chaque type d'intervention : peinture, électricité, plomberie, 
+      isolation, toiture, menuiseries, VRD et aménagements extérieurs.
+    </p>
+    <p>
+      Pour un rafraîchissement simple (peinture + sols), comptez entre 200 et 500 €/m². 
+      Une rénovation incluant la mise aux normes électrique et une nouvelle salle de bain 
+      se situe entre 500 et 900 €/m². Les rénovations lourdes avec isolation et chauffage 
+      démarrent à 900 €/m² et peuvent atteindre 1 500 €/m². Enfin, les réhabilitations 
+      complètes (reprise structure, planchers, toiture) se situent entre 1 500 et 2 500 €/m².
+    </p>
+  </div>
+</section>
+
+<script src="/js/estimateur.js" defer></script>
+
+<%- include('../partials/footer') %>

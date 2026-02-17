@@ -1,0 +1,340 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero page-hero--sim">
+  <div class="container">
+    <h1>Simulateur de rentabilité immobilière</h1>
+    <p>Calculez le coût total, la rentabilité et le bénéfice de votre investissement en quelques clics.</p>
+  </div>
+</section>
+
+<section class="simulator" aria-label="Simulateur">
+  <div class="container">
+    
+    <!-- Barre de progression -->
+    <div class="sim-progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4">
+      <div class="sim-progress-step active" data-step="1">
+        <span class="step-dot">1</span>
+        <span class="step-label">Le bien</span>
+      </div>
+      <div class="sim-progress-step" data-step="2">
+        <span class="step-dot">2</span>
+        <span class="step-label">Travaux</span>
+      </div>
+      <div class="sim-progress-step" data-step="3">
+        <span class="step-dot">3</span>
+        <span class="step-label">Financement</span>
+      </div>
+      <div class="sim-progress-step" data-step="4">
+        <span class="step-dot">4</span>
+        <span class="step-label">Résultats</span>
+      </div>
+    </div>
+
+    <!-- ========== ÉTAPE 1 : LE BIEN ========== -->
+    <div class="sim-step" id="step-1">
+      <h2>Décrivez le bien immobilier</h2>
+      
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="titre">Nom du projet</label>
+          <input type="text" id="titre" placeholder="Ex: Appartement T3 La Rochelle">
+        </div>
+
+        <div class="form-group">
+          <label for="type_bien">Type de bien</label>
+          <select id="type_bien">
+            <option value="appartement">Appartement</option>
+            <option value="maison">Maison</option>
+            <option value="immeuble">Immeuble de rapport</option>
+            <option value="local_commercial">Local commercial</option>
+            <option value="terrain">Terrain</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="surface_m2">Surface (m²)</label>
+          <input type="number" id="surface_m2" min="1" step="0.5" placeholder="70">
+        </div>
+
+        <div class="form-group">
+          <label for="nb_pieces">Nombre de pièces</label>
+          <input type="number" id="nb_pieces" min="1" max="20" placeholder="3">
+        </div>
+
+        <div class="form-group">
+          <label for="code_postal">Code postal</label>
+          <input type="text" id="code_postal" maxlength="5" placeholder="17000">
+        </div>
+
+        <div class="form-group">
+          <label for="ville">Ville</label>
+          <input type="text" id="ville" placeholder="La Rochelle">
+          <div id="ville-suggestions" class="autocomplete-list" hidden></div>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label for="prix_achat">Prix d'achat (€) <span class="required">*</span></label>
+          <input type="number" id="prix_achat" min="0" step="1000" placeholder="150000" required class="input-lg">
+        </div>
+
+        <div class="form-group">
+          <label for="ancien">Type d'achat</label>
+          <select id="ancien">
+            <option value="true">Ancien (frais ~7-8%)</option>
+            <option value="false">Neuf / VEFA (frais ~2-3%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="frais_agence">Frais d'agence (€)</label>
+          <input type="number" id="frais_agence" min="0" step="100" placeholder="0" value="0">
+        </div>
+      </div>
+
+      <!-- Aperçu frais de notaire en direct -->
+      <div class="info-box" id="notaire-preview">
+        <h3 id="notaire">Frais de notaire estimés</h3>
+        <div class="notaire-detail">
+          <div class="notaire-row">
+            <span>Droits de mutation</span>
+            <strong id="notaire-dmto">—</strong>
+          </div>
+          <div class="notaire-row">
+            <span>Émoluments notaire</span>
+            <strong id="notaire-emoluments">—</strong>
+          </div>
+          <div class="notaire-row">
+            <span>Frais divers + CSI</span>
+            <strong id="notaire-divers">—</strong>
+          </div>
+          <div class="notaire-row notaire-total">
+            <span>Total frais de notaire</span>
+            <strong id="notaire-total">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- DVF : comparatif prix du marché -->
+      <div class="info-box" id="dvf-preview" hidden>
+        <h3>Prix du marché (DVF)</h3>
+        <div id="dvf-data"></div>
+      </div>
+
+      <div class="sim-actions">
+        <button class="btn btn-primary btn-lg" onclick="goToStep(2)">Suivant : Travaux →</button>
+      </div>
+    </div>
+
+    <!-- ========== ÉTAPE 2 : TRAVAUX ========== -->
+    <div class="sim-step" id="step-2" hidden>
+      <h2>Estimez les travaux de rénovation</h2>
+
+      <div class="form-grid">
+        <div class="form-group form-group--full">
+          <label for="type_renovation">Type de rénovation</label>
+          <div class="radio-cards">
+            <label class="radio-card active">
+              <input type="radio" name="type_renovation" value="aucune" checked>
+              <span class="radio-card-title">Aucune</span>
+              <span class="radio-card-price">0 €/m²</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="type_renovation" value="rafraichissement">
+              <span class="radio-card-title">Rafraîchissement</span>
+              <span class="radio-card-price">200 - 500 €/m²</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="type_renovation" value="renovation_legere">
+              <span class="radio-card-title">Rénovation légère</span>
+              <span class="radio-card-price">500 - 900 €/m²</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="type_renovation" value="renovation_lourde">
+              <span class="radio-card-title">Rénovation lourde</span>
+              <span class="radio-card-price">900 - 1 500 €/m²</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="type_renovation" value="rehabilitation">
+              <span class="radio-card-title">Réhabilitation</span>
+              <span class="radio-card-price">1 500 - 2 500 €/m²</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estimation automatique -->
+      <div class="info-box" id="travaux-estimation">
+        <h3>Estimation du coût des travaux</h3>
+        <div class="travaux-range">
+          <div class="range-item">
+            <span>Minimum</span>
+            <strong id="travaux-min">0 €</strong>
+          </div>
+          <div class="range-item range-item--highlight">
+            <span>Estimation moyenne</span>
+            <strong id="travaux-moyen">0 €</strong>
+          </div>
+          <div class="range-item">
+            <span>Maximum</span>
+            <strong id="travaux-max">0 €</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group form-group--full">
+        <label for="cout_travaux">Coût des travaux retenu (€)</label>
+        <input type="number" id="cout_travaux" min="0" step="500" value="0" class="input-lg">
+        <small>Ajustez le montant selon votre estimation personnelle</small>
+      </div>
+
+      <div class="sim-actions">
+        <button class="btn btn-outline" onclick="goToStep(1)">← Retour</button>
+        <button class="btn btn-primary btn-lg" onclick="goToStep(3)">Suivant : Financement →</button>
+      </div>
+    </div>
+
+    <!-- ========== ÉTAPE 3 : FINANCEMENT ========== -->
+    <div class="sim-step" id="step-3" hidden>
+      <h2>Financement et revenus</h2>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="apport_personnel">Apport personnel (€)</label>
+          <input type="number" id="apport_personnel" min="0" step="1000" placeholder="20000" value="0">
+        </div>
+
+        <div class="form-group">
+          <label for="taux_interet">Taux d'intérêt annuel (%)</label>
+          <input type="number" id="taux_interet" min="0" max="15" step="0.01" placeholder="3.50" value="3.50">
+        </div>
+
+        <div class="form-group">
+          <label for="duree_emprunt">Durée d'emprunt</label>
+          <select id="duree_emprunt">
+            <option value="120">10 ans</option>
+            <option value="180">15 ans</option>
+            <option value="240" selected>20 ans</option>
+            <option value="300">25 ans</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="loyer_mensuel_estime">Loyer mensuel estimé (€)</label>
+          <input type="number" id="loyer_mensuel_estime" min="0" step="50" placeholder="700">
+        </div>
+
+        <div class="form-group form-group--full">
+          <label for="prix_revente_estime">Prix de revente estimé (€)</label>
+          <input type="number" id="prix_revente_estime" min="0" step="1000" placeholder="200000">
+          <small>Après travaux — laissez vide si vous ne prévoyez pas de revendre</small>
+        </div>
+      </div>
+
+      <div class="sim-actions">
+        <button class="btn btn-outline" onclick="goToStep(2)">← Retour</button>
+        <button class="btn btn-primary btn-lg" onclick="calculerResultats()">
+          Calculer la rentabilité
+        </button>
+      </div>
+    </div>
+
+    <!-- ========== ÉTAPE 4 : RÉSULTATS ========== -->
+    <div class="sim-step" id="step-4" hidden>
+      <h2>Résultats de votre simulation</h2>
+
+      <!-- Indicateur global -->
+      <div class="result-indicator" id="result-indicator">
+        <div class="indicator-badge" id="indicator-badge">—</div>
+        <p id="indicator-text"></p>
+      </div>
+
+      <!-- Grille de résultats -->
+      <div class="results-grid">
+        
+        <div class="result-card">
+          <h3>Coût total du projet</h3>
+          <div class="result-value" id="res-cout-total">—</div>
+          <div class="result-detail">
+            <span>Prix d'achat : <strong id="res-prix-achat">—</strong></span>
+            <span>Frais de notaire : <strong id="res-frais-notaire">—</strong></span>
+            <span>Frais d'agence : <strong id="res-frais-agence">—</strong></span>
+            <span>Travaux : <strong id="res-travaux">—</strong></span>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h3>Financement</h3>
+          <div class="result-value" id="res-mensualite">—</div>
+          <div class="result-detail">
+            <span>Emprunt : <strong id="res-emprunt">—</strong></span>
+            <span>Coût du crédit : <strong id="res-cout-credit">—</strong></span>
+            <span>Apport : <strong id="res-apport">—</strong></span>
+          </div>
+        </div>
+
+        <div class="result-card result-card--highlight">
+          <h3>Rentabilité</h3>
+          <div class="result-value" id="res-renta-nette">—</div>
+          <div class="result-detail">
+            <span>Rentabilité brute : <strong id="res-renta-brute">—</strong></span>
+            <span>Loyer net annuel : <strong id="res-loyer-net">—</strong></span>
+            <span>Cashflow mensuel : <strong id="res-cashflow">—</strong></span>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h3>Revente</h3>
+          <div class="result-value" id="res-benefice">—</div>
+          <div class="result-detail">
+            <span>Prix de revente : <strong id="res-prix-revente">—</strong></span>
+            <span>Plus-value brute : <strong id="res-plus-value">—</strong></span>
+            <span>ROI global : <strong id="res-roi">—</strong></span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Graphique -->
+      <div class="chart-container">
+        <canvas id="rentabiliteChart" aria-label="Graphique de répartition des coûts"></canvas>
+      </div>
+
+      <div class="sim-actions">
+        <button class="btn btn-outline" onclick="goToStep(3)">← Modifier</button>
+        <button class="btn btn-primary" onclick="sauvegarderSimulation()">
+          Sauvegarder cette simulation
+        </button>
+        <button class="btn btn-outline" onclick="nouvelleSimulation()">
+          Nouvelle simulation
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEO : Contenu informatif sous le simulateur -->
+<section class="seo-content" aria-label="Guide rapide">
+  <div class="container">
+    <h2>Comment utiliser le simulateur de rentabilité immobilière</h2>
+    <p>
+      Notre simulateur calcule automatiquement l'ensemble des coûts liés à un achat immobilier : 
+      les frais de notaire (selon le barème officiel en vigueur), l'estimation des travaux 
+      de rénovation et les mensualités de votre prêt. Il vous donne ensuite les indicateurs 
+      clés pour évaluer votre investissement : rentabilité brute et nette, cashflow mensuel 
+      et bénéfice potentiel à la revente.
+    </p>
+    <p>
+      Les données de prix du marché sont issues de la base DVF (Demandes de Valeurs Foncières), 
+      les données officielles des transactions immobilières publiées par la DGFiP. 
+      L'estimateur de travaux utilise une grille de prix BTP actualisée.
+    </p>
+  </div>
+</section>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+<script src="/js/simulateur.js" defer></script>
+
+<%- include('../partials/footer') %>

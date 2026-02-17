@@ -1,0 +1,44 @@
+<body>
+  <!-- Skip to content (accessibilité) -->
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="site-header" role="banner">
+    <nav class="nav-container" aria-label="Navigation principale">
+      <a href="/" class="logo" aria-label="Immo Rentable - Accueil">
+        <span class="logo-icon">🏠</span>
+        <span class="logo-text">Immo <strong>Rentable</strong></span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+
+      <ul class="nav-links" role="menubar">
+        <li role="none">
+          <a href="/simulateur" role="menuitem" class="<%= currentPath === '/simulateur' ? 'active' : '' %>">
+            Simulateur
+          </a>
+        </li>
+        <li role="none">
+          <a href="/estimateur-travaux" role="menuitem" class="<%= currentPath === '/estimateur-travaux' ? 'active' : '' %>">
+            Estimateur travaux
+          </a>
+        </li>
+        <li role="none">
+          <a href="/prix-immobilier" role="menuitem" class="<%= currentPath === '/prix-immobilier' ? 'active' : '' %>">
+            Prix immobilier
+          </a>
+        </li>
+        <li role="none">
+          <a href="/guide" role="menuitem" class="<%= currentPath === '/guide' ? 'active' : '' %>">
+            Guide
+          </a>
+        </li>
+        <li role="none" class="nav-cta">
+          <a href="/simulateur" class="btn btn-primary btn-sm">Simuler mon projet</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">

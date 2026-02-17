@@ -1,0 +1,80 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero page-hero--prix">
+  <div class="container">
+    <h1>Prix immobilier par ville — Données DVF</h1>
+    <p>Transactions réelles issues de la base DVF du gouvernement français</p>
+  </div>
+</section>
+
+<section class="prix-immobilier" aria-label="Prix immobilier par ville">
+  <div class="container">
+
+    <!-- Recherche DVF -->
+    <div class="search-box">
+      <h2>Rechercher les prix dans votre ville</h2>
+      <div class="search-form">
+        <input type="text" id="search-cp" placeholder="Code postal (ex: 17000)" maxlength="5">
+        <button class="btn btn-primary" onclick="rechercherDVF()">Rechercher</button>
+      </div>
+      <div id="dvf-results" hidden></div>
+    </div>
+
+    <!-- Villes populaires -->
+    <h2>Villes populaires</h2>
+    
+    <% if (villes && villes.length > 0) { %>
+    <div class="cities-grid cities-grid--detailed">
+      <% villes.forEach(ville => { %>
+      <a href="/prix-immobilier/<%= ville.slug %>" class="city-card city-card--detailed">
+        <h3><%= ville.nom %></h3>
+        <span class="city-cp"><%= ville.code_postal %> — <%= ville.departement %></span>
+        <div class="city-prices">
+          <% if (ville.prix_moyen_m2_appart) { %>
+          <div class="city-price-row">
+            <span>Appartement</span>
+            <strong><%= ville.prix_moyen_m2_appart.toLocaleString('fr-FR') %> €/m²</strong>
+          </div>
+          <% } %>
+          <% if (ville.prix_moyen_m2_maison) { %>
+          <div class="city-price-row">
+            <span>Maison</span>
+            <strong><%= ville.prix_moyen_m2_maison.toLocaleString('fr-FR') %> €/m²</strong>
+          </div>
+          <% } %>
+        </div>
+        <span class="city-link">Voir les détails →</span>
+      </a>
+      <% }); %>
+    </div>
+    <% } else { %>
+    <div class="info-box">
+      <p>Les données des villes seront disponibles après initialisation de la base de données.</p>
+      <p>Vous pouvez rechercher les prix DVF par code postal ci-dessus.</p>
+    </div>
+    <% } %>
+
+  </div>
+</section>
+
+<section class="seo-content">
+  <div class="container">
+    <h2>Données DVF : les prix immobiliers réels en France</h2>
+    <p>
+      Les Demandes de Valeurs Foncières (DVF) sont publiées en open data par la Direction 
+      Générale des Finances Publiques. Elles contiennent l'ensemble des transactions 
+      immobilières enregistrées par les notaires. Ces données permettent de connaître 
+      les prix réels auxquels se vendent les biens, commune par commune.
+    </p>
+    <p>
+      Contrairement aux estimations des portails immobiliers qui se basent sur les prix 
+      affichés (souvent surévalués), les données DVF reflètent les prix effectivement payés. 
+      C'est l'outil le plus fiable pour évaluer un marché local avant d'investir.
+    </p>
+  </div>
+</section>
+
+<script src="/js/dvf.js" defer></script>
+
+<%- include('../partials/footer') %>

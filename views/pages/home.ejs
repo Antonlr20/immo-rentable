@@ -1,0 +1,242 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<!-- HERO SECTION -->
+<section class="hero" aria-label="Présentation">
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Investissement immobilier<br>
+      <span class="hero-accent">calculez votre rentabilité</span>
+    </h1>
+    <p class="hero-subtitle">
+      Simulez votre projet en 3 étapes : prix d'achat, coûts des travaux et bénéfice 
+      à la revente. Données DVF officielles et estimateur de travaux BTP professionnel.
+    </p>
+    <div class="hero-cta">
+      <a href="/simulateur" class="btn btn-primary btn-lg">
+        Lancer une simulation gratuite
+      </a>
+      <a href="/prix-immobilier" class="btn btn-outline btn-lg">
+        Voir les prix par ville
+      </a>
+    </div>
+    <p class="hero-trust">Gratuit — Sans inscription — Données officielles DVF</p>
+  </div>
+</section>
+
+<!-- OUTILS PRINCIPAUX -->
+<section class="features" aria-label="Nos outils">
+  <div class="container">
+    <h2 class="section-title">Tous les outils pour votre investissement</h2>
+    
+    <div class="features-grid">
+      <article class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Simulateur de rentabilité</h3>
+        <p>
+          Calculez automatiquement les frais de notaire, la mensualité d'emprunt, 
+          la rentabilité brute et nette, et le bénéfice à la revente.
+        </p>
+        <a href="/simulateur" class="feature-link">Simuler mon projet →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🔨</div>
+        <h3>Estimateur de travaux</h3>
+        <p>
+          Grille de prix BTP actualisée par des professionnels du bâtiment. 
+          Du rafraîchissement à la réhabilitation complète.
+        </p>
+        <a href="/estimateur-travaux" class="feature-link">Estimer mes travaux →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">🏘️</div>
+        <h3>Prix immobilier DVF</h3>
+        <p>
+          Consultez les prix réels des transactions immobilières par ville. 
+          Données officielles du gouvernement (DVF).
+        </p>
+        <a href="/prix-immobilier" class="feature-link">Voir les prix →</a>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Calcul frais de notaire</h3>
+        <p>
+          Barème officiel des émoluments et droits de mutation. 
+          Ancien ou neuf, avec le détail de chaque poste.
+        </p>
+        <a href="/simulateur#notaire" class="feature-link">Calculer les frais →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE (SEO : contenu riche) -->
+<section class="how-it-works" aria-label="Comment ça marche">
+  <div class="container">
+    <h2 class="section-title">Comment simuler votre investissement</h2>
+    
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Décrivez le bien</h3>
+        <p>Type de bien, surface, prix d'achat, localisation. 
+           Les frais de notaire sont calculés automatiquement selon le barème officiel.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Estimez les travaux</h3>
+        <p>Sélectionnez le type de rénovation et ajustez poste par poste. 
+           Nos prix sont basés sur les tarifs réels du BTP.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Analysez la rentabilité</h3>
+        <p>Obtenez le coût total, la rentabilité locative, le cashflow mensuel 
+           et le bénéfice potentiel à la revente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLES POPULAIRES (maillage interne SEO) -->
+<% if (villes && villes.length > 0) { %>
+<section class="popular-cities" aria-label="Villes populaires">
+  <div class="container">
+    <h2 class="section-title">Prix immobilier par ville</h2>
+    <p class="section-desc">
+      Consultez les prix au m² dans les principales villes françaises, 
+      basés sur les données de transactions réelles (DVF).
+    </p>
+    
+    <div class="cities-grid">
+      <% villes.forEach(ville => { %>
+      <a href="/prix-immobilier/<%= ville.slug %>" class="city-card">
+        <h3><%= ville.nom %></h3>
+        <div class="city-prices">
+          <% if (ville.prix_moyen_m2_appart) { %>
+          <span class="city-price">
+            Appart. <strong><%= ville.prix_moyen_m2_appart.toLocaleString('fr-FR') %> €/m²</strong>
+          </span>
+          <% } %>
+          <% if (ville.prix_moyen_m2_maison) { %>
+          <span class="city-price">
+            Maison <strong><%= ville.prix_moyen_m2_maison.toLocaleString('fr-FR') %> €/m²</strong>
+          </span>
+          <% } %>
+        </div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- FAQ (SEO : rich snippets) -->
+<section class="faq" aria-label="Questions fréquentes">
+  <div class="container">
+    <h2 class="section-title">Questions fréquentes</h2>
+    
+    <div class="faq-list" itemscope itemtype="https://schema.org/FAQPage">
+      
+      <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Comment calculer la rentabilité d'un investissement immobilier ?</summary>
+        <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">
+            La rentabilité brute se calcule en divisant le loyer annuel par le prix d'achat, 
+            multiplié par 100. La rentabilité nette prend en compte les charges (taxe foncière, 
+            charges de copropriété, vacance locative, entretien) et les frais d'acquisition 
+            (frais de notaire, frais d'agence, travaux). Notre simulateur effectue 
+            tous ces calculs automatiquement.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">À combien s'élèvent les frais de notaire pour un achat immobilier ?</summary>
+        <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">
+            Les frais de notaire représentent environ 7 à 8% du prix d'achat dans l'ancien 
+            et 2 à 3% dans le neuf. Ils comprennent les droits de mutation (taxe perçue 
+            par l'État et les collectivités), les émoluments du notaire (barème réglementé) 
+            et les frais divers (débours, formalités). Notre outil calcule le montant exact 
+            selon le barème officiel en vigueur.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Que sont les données DVF et sont-elles fiables ?</summary>
+        <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">
+            DVF signifie "Demandes de Valeurs Foncières". Il s'agit des données officielles 
+            publiées par la Direction Générale des Finances Publiques (DGFiP). Elles répertorient 
+            l'ensemble des transactions immobilières réalisées en France. Ces données sont fiables 
+            car elles proviennent directement des actes de vente enregistrés par les notaires. 
+            Elles sont mises en open data depuis 2019.
+          </p>
+        </div>
+      </details>
+
+      <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+        <summary itemprop="name">Combien coûte une rénovation au m² ?</summary>
+        <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+          <p itemprop="text">
+            Le coût de rénovation varie selon l'ampleur des travaux : un rafraîchissement 
+            (peinture, sols) coûte entre 200 et 500 €/m², une rénovation légère (électricité 
+            partielle, cuisine, SDB) entre 500 et 900 €/m², une rénovation lourde (tout corps 
+            d'état) entre 900 et 1 500 €/m², et une réhabilitation complète entre 1 500 et 
+            2 500 €/m². Notre estimateur de travaux permet de détailler chaque poste.
+          </p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- Script Schema FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Comment calculer la rentabilité d'un investissement immobilier ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "La rentabilité brute se calcule en divisant le loyer annuel par le prix d'achat, multiplié par 100. La rentabilité nette prend en compte les charges et les frais d'acquisition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "À combien s'élèvent les frais de notaire ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Environ 7 à 8% du prix d'achat dans l'ancien et 2 à 3% dans le neuf."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Que sont les données DVF ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les Demandes de Valeurs Foncières sont les données officielles des transactions immobilières publiées par la DGFiP en open data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Combien coûte une rénovation au m² ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De 200-500 €/m² pour un rafraîchissement à 1500-2500 €/m² pour une réhabilitation complète."
+      }
+    }
+  ]
+}
+</script>
+
+<%- include('../partials/footer') %>

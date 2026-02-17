@@ -1,0 +1,83 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero page-hero--ville">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> &rsaquo;
+      <a href="/prix-immobilier">Prix immobilier</a> &rsaquo;
+      <span><%= ville.nom %></span>
+    </nav>
+    <h1>Prix immobilier à <%= ville.nom %> (<%= ville.code_postal %>)</h1>
+    <p><%= ville.departement %></p>
+  </div>
+</section>
+
+<section class="ville-detail" aria-label="Détails prix">
+  <div class="container">
+
+    <!-- Prix résumé -->
+    <div class="ville-prices-summary">
+      <div class="price-box">
+        <h2>Appartement</h2>
+        <div class="price-value">
+          <%= ville.prix_moyen_m2_appart ? ville.prix_moyen_m2_appart.toLocaleString('fr-FR') + ' €/m²' : 'N/D' %>
+        </div>
+        <span>Prix moyen au m²</span>
+      </div>
+      <div class="price-box">
+        <h2>Maison</h2>
+        <div class="price-value">
+          <%= ville.prix_moyen_m2_maison ? ville.prix_moyen_m2_maison.toLocaleString('fr-FR') + ' €/m²' : 'N/D' %>
+        </div>
+        <span>Prix moyen au m²</span>
+      </div>
+    </div>
+
+    <!-- Recherche DVF en direct -->
+    <div class="dvf-live-search">
+      <h2>Transactions récentes à <%= ville.nom %></h2>
+      <p>Données issues de la base DVF (Demandes de Valeurs Foncières)</p>
+      <div id="ville-dvf-results">
+        <p class="loading">Chargement des données DVF...</p>
+      </div>
+    </div>
+
+    <!-- Simulateur intégré -->
+    <div class="cta-box">
+      <h2>Simulez un investissement à <%= ville.nom %></h2>
+      <p>
+        Utilisez notre simulateur pour calculer la rentabilité d'un bien 
+        à <%= ville.nom %> en intégrant les frais de notaire et les travaux.
+      </p>
+      <a href="/simulateur" class="btn btn-primary btn-lg">
+        Simuler un achat à <%= ville.nom %>
+      </a>
+    </div>
+
+    <!-- Contenu SEO spécifique ville -->
+    <div class="ville-seo-content">
+      <h2>Investir dans l'immobilier à <%= ville.nom %></h2>
+      <% if (ville.description_seo) { %>
+      <p><%= ville.description_seo %></p>
+      <% } %>
+      <p>
+        Le marché immobilier de <%= ville.nom %> (<%= ville.code_postal %>) dans le département 
+        de <%= ville.departement %> présente des opportunités variées pour les investisseurs. 
+        Les prix au m² diffèrent selon le type de bien et le quartier. 
+        Consultez les transactions DVF ci-dessus pour une vision précise du marché local.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  // Charger les données DVF pour cette ville au chargement
+  document.addEventListener('DOMContentLoaded', () => {
+    loadVilleDVF('<%= ville.code_postal %>');
+  });
+</script>
+<script src="/js/dvf.js" defer></script>
+
+<%- include('../partials/footer') %>
